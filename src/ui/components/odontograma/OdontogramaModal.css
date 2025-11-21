@@ -1,0 +1,701 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-container-large {
+  background: #ffffff;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 1600px;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 
+    0px 9px 28px 8px rgba(0, 0, 0, 0.05),
+    0px 6px 16px 0px rgba(0, 0, 0, 0.08),
+    0px 3px 6px -4px rgba(0, 0, 0, 0.12);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.modal-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.88);
+  margin: 0;
+  font-family: SF Pro Text, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+}
+
+.modal-close {
+  padding: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: rgba(0, 0, 0, 0.45);
+  border-radius: 4px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: rgba(0, 0, 0, 0.88);
+}
+
+.modal-content-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  background: #fafafa;
+}
+
+/* Sección de Selección de Dientes - Diseño según Figma */
+.tooth-selection-section {
+  background: #ffffff;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.selection-controls {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  align-items: flex-end;
+}
+
+.tooth-selector-group {
+  flex: 1;
+  max-width: 280px;
+}
+
+.tooth-selector-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.88);
+  margin-bottom: 8px;
+  font-family: SF Pro Text, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+}
+
+.tooth-selector-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.88);
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: SF Pro Text, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+  height: 40px;
+}
+
+.tooth-selector-input:hover {
+  border-color: #40a9ff;
+}
+
+.tooth-selector-input:focus {
+  outline: none;
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+}
+
+.action-buttons-container {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+}
+
+.btn-action-primary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: #1890ff;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  height: 40px;
+  font-family: SF Pro Text, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.016);
+}
+
+.btn-action-primary:hover {
+  background: #40a9ff;
+  box-shadow: 0 2px 8px rgba(24, 144, 255, 0.2);
+}
+
+.btn-action-primary:active {
+  background: #096dd9;
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Odontograma Visual Interactivo - Diseño según Figma */
+.odontogram-chart {
+  background: #ffffff;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.chart-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.88);
+  margin: 0 0 20px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0f0f0;
+  text-align: center;
+  font-family: SF Pro Text, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+}
+
+.teeth-section {
+  margin-bottom: 24px;
+}
+
+.teeth-section:last-child {
+  margin-bottom: 0;
+}
+
+.teeth-section-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.75);
+  margin-bottom: 16px;
+  text-align: center;
+  font-family: SF Pro Text, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #f0f8ff 0%, #e6f7ff 100%);
+  border-radius: 6px;
+  border-left: 4px solid #1890ff;
+}
+
+.teeth-quadrants {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.quadrant-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 0 16px;
+}
+
+.quadrant {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quadrant-label-top,
+.quadrant-label-bottom {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.45);
+  text-align: center;
+  padding: 4px 8px;
+  font-family: SF Pro Text, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+}
+
+.quadrant-divider {
+  height: 2px;
+  background: #f0f0f0;
+  margin: 16px 0;
+  position: relative;
+}
+
+.quadrant-divider::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.teeth-container {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+}
+
+.teeth-container-temporary {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  justify-items: center;
+}
+
+.selection-summary {
+  margin-top: 20px;
+  padding: 12px 16px;
+  background: #f0f8ff;
+  border: 1px solid #bae7ff;
+  border-radius: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.summary-item {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.summary-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.65);
+  font-family: SF Pro Text, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+}
+
+.summary-value {
+  font-size: 12px;
+  color: #1890ff;
+  font-weight: 600;
+  font-family: SF Pro Text, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+}
+
+.main-divider {
+  height: 2px;
+  background: linear-gradient(to right, transparent, #d9d9d9 10%, #d9d9d9 90%, transparent);
+  margin: 32px 0;
+}
+
+/* Secciones de Odontograma */
+.odontograma-section {
+  background: #ffffff;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.section-title-modal {
+  font-size: 16px;
+  font-weight: 600;
+  color: #262626;
+  margin: 0;
+}
+
+.btn-add-record {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #ffffff;
+  color: #1890ff;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid #1890ff;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.btn-add-record:hover {
+  background: #e6f7ff;
+  border-color: #40a9ff;
+  color: #40a9ff;
+}
+
+.btn-add-record:active {
+  transform: translateY(1px);
+}
+
+/* Inputs y selects en las tablas */
+.table-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #262626;
+  background: #ffffff;
+  transition: all 0.3s ease;
+}
+
+.table-input:focus {
+  outline: none;
+  border-color: #40a9ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+}
+
+.table-input::placeholder {
+  color: #bfbfbf;
+}
+
+.table-select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #262626;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.table-select:focus {
+  outline: none;
+  border-color: #40a9ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+}
+
+/* Botón de eliminar fila */
+.btn-delete-row {
+  padding: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #8c8c8c;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-delete-row:hover {
+  background: #fff1f0;
+  color: #ff4d4f;
+}
+
+.btn-add-record svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Tabla dentro del modal */
+.table-wrapper-modal {
+  overflow-x: auto;
+  border: 1px solid #f0f0f0;
+  border-radius: 6px;
+}
+
+.modal-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.modal-table thead {
+  background: #fafafa;
+}
+
+.modal-table thead th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: #595959;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #f0f0f0;
+  white-space: nowrap;
+}
+
+.modal-table tbody tr {
+  border-bottom: 1px solid #f5f5f5;
+  transition: background 0.2s ease;
+}
+
+.modal-table tbody tr:hover {
+  background: #fafafa;
+}
+
+.modal-table tbody td {
+  padding: 14px 16px;
+  font-size: 14px;
+  color: #262626;
+  vertical-align: middle;
+}
+
+.modal-table tbody td:nth-child(4) {
+  max-width: 250px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Botones de acción en tabla modal */
+.action-buttons-modal {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn-action-modal {
+  padding: 6px;
+  background: transparent;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #595959;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-action-modal:hover {
+  border-color: #40a9ff;
+  color: #40a9ff;
+  background: #f0f8ff;
+}
+
+.btn-view-modal:hover {
+  border-color: #1890ff;
+  color: #1890ff;
+  background: #e6f7ff;
+}
+
+.btn-edit-modal:hover {
+  border-color: #faad14;
+  color: #faad14;
+  background: #fffbe6;
+}
+
+.btn-delete-modal:hover {
+  border-color: #ff4d4f;
+  color: #ff4d4f;
+  background: #fff1f0;
+}
+
+/* Estado vacío en modal */
+.empty-state-modal {
+  padding: 60px 20px !important;
+  text-align: center;
+}
+
+.empty-content-modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.empty-content-modal svg {
+  opacity: 0.3;
+}
+
+.empty-content-modal p {
+  font-size: 14px;
+  color: #8c8c8c;
+  margin: 0;
+}
+
+/* Separador entre secciones */
+.section-divider {
+  height: 1px;
+  background: #e8e8e8;
+  margin: 32px 0;
+}
+
+/* Footer */
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 20px 24px;
+  border-top: 1px solid #f0f0f0;
+  background: #fafafa;
+}
+
+.btn-cancel {
+  padding: 10px 24px;
+  background: #ffffff;
+  color: #595959;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-cancel:hover {
+  border-color: #40a9ff;
+  color: #40a9ff;
+}
+
+.btn-save {
+  padding: 10px 24px;
+  background: #1890ff;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-save:hover:not(:disabled) {
+  background: #40a9ff;
+  box-shadow: 0 2px 8px rgba(24, 144, 255, 0.3);
+}
+
+.btn-save:active:not(:disabled) {
+  background: #096dd9;
+  transform: translateY(1px);
+}
+
+.btn-save:disabled {
+  background: #d9d9d9;
+  color: #8c8c8c;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .modal-container-large {
+    max-width: 95%;
+  }
+
+  .selection-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tooth-selector-group {
+    max-width: 100%;
+  }
+
+  .action-buttons-container {
+    flex-direction: column;
+  }
+
+  .btn-action-primary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .teeth-container {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+  }
+
+  .modal-table thead th {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+
+  .modal-table tbody td {
+    font-size: 13px;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .modal-container-large {
+    max-width: 100%;
+    max-height: 95vh;
+  }
+
+  .modal-content-scroll {
+    padding: 16px;
+  }
+
+  .tooth-selection-section,
+  .odontograma-section {
+    padding: 16px;
+  }
+
+  .quadrant-row {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .teeth-container {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+  }
+
+  .tooth-item {
+    padding: 6px 2px;
+  }
+
+  .tooth-svg {
+    width: 20px;
+    height: 28px;
+  }
+
+  .tooth-label {
+    font-size: 10px;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .btn-add-record {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .table-wrapper-modal {
+    overflow-x: scroll;
+  }
+
+  .modal-table {
+    min-width: 700px;
+  }
+
+  .modal-footer {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .btn-cancel,
+  .btn-save {
+    width: 100%;
+    justify-content: center;
+  }
+}

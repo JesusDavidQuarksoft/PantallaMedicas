@@ -1,0 +1,63 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 12px;
+  line-height: 20px;
+  border-radius: 4px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.badge-border {
+  border: 1px solid;
+}
+
+/* Red */
+.badge-red {
+  background-color: #fff1f0;
+  border-color: #ffccc7;
+  color: #cf1322;
+}
+
+/* Gold */
+.badge-gold {
+  background-color: #fffbe6;
+  border-color: #ffe58f;
+  color: #d48806;
+}
+
+/* Green */
+.badge-green {
+  background-color: #f6ffed;
+  border-color: #b7eb8f;
+  color: #389e0d;
+}
+
+/* Blue */
+.badge-blue {
+  background-color: #e6f7ff;
+  border-color: #91d5ff;
+  color: #0958d9;
+}
+
+/* Purple */
+.badge-purple {
+  background-color: #f9f0ff;
+  border-color: #d3adf7;
+  color: #531dab;
+}
+
+/* Gray */
+.badge-gray {
+  background-color: #fafafa;
+  border-color: #d9d9d9;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+/* Cyan */
+.badge-cyan {
+  background-color: #e6fffb;
+  border-color: #87e8de;
+  color: #08979c;
+}

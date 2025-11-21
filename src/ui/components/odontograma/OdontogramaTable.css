@@ -1,0 +1,194 @@
+.odontograma-table-container {
+  background: #ffffff;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.table-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #262626;
+  margin: 0;
+}
+
+.table-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.search-input {
+  padding: 10px 12px 10px 40px;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #262626;
+  width: 320px;
+  line-height: 1.5;
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #40a9ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+}
+
+.search-input::placeholder {
+  color: #bfbfbf;
+}
+
+.btn-agregar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #1890ff;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-agregar:hover {
+  background: #40a9ff;
+  box-shadow: 0 2px 8px rgba(24, 144, 255, 0.3);
+}
+
+.btn-agregar:active {
+  background: #096dd9;
+  transform: translateY(1px);
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border: 1px solid #f0f0f0;
+  border-radius: 6px;
+}
+
+.odontograma-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.odontograma-table thead {
+  background: #fafafa;
+}
+
+.odontograma-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: #595959;
+  font-size: 13px;
+  border-bottom: 2px solid #f0f0f0;
+  white-space: nowrap;
+}
+
+.odontograma-table tbody tr {
+  border-bottom: 1px solid #f0f0f0;
+  transition: background-color 0.2s ease;
+}
+
+.odontograma-table tbody tr:hover {
+  background: #fafafa;
+}
+
+.odontograma-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.odontograma-table td {
+  padding: 16px;
+  color: #262626;
+  vertical-align: middle;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-action {
+  padding: 6px;
+  border: 1px solid #d9d9d9;
+  background: #ffffff;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  color: #595959;
+}
+
+.btn-action:hover {
+  border-color: #40a9ff;
+  color: #40a9ff;
+  background: #f0f8ff;
+}
+
+.btn-view:hover {
+  border-color: #1890ff;
+  color: #1890ff;
+}
+
+.btn-edit:hover {
+  border-color: #faad14;
+  color: #faad14;
+  background: #fffbe6;
+}
+
+.btn-delete:hover {
+  border-color: #ff4d4f;
+  color: #ff4d4f;
+  background: #fff1f0;
+}
+
+.btn-action:active {
+  transform: translateY(1px);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px !important;
+}
+
+.empty-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.empty-content p {
+  font-size: 14px;
+  color: #8c8c8c;
+  margin: 0;
+}

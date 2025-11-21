@@ -1,0 +1,72 @@
+.tooth-component {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 3px;
+  background: #ffffff;
+  border: 1.5px solid #d9d9d9;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  min-width: 40px;
+}
+
+.tooth-component:hover {
+  border-color: #1890ff;
+  background: #f0f8ff;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(24, 144, 255, 0.1);
+}
+
+.tooth-component.tooth-selected {
+  border-color: #1890ff;
+  background: #e6f7ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+}
+
+.tooth-component.tooth-active {
+  border-color: #52c41a;
+  background: #f6ffed;
+  box-shadow: 0 0 0 2px rgba(82, 196, 26, 0.15);
+}
+
+.tooth-component.tooth-has-sections {
+  border-color: #fa8c16;
+  box-shadow: 0 0 0 2px rgba(250, 140, 22, 0.15);
+}
+
+.tooth-svg {
+  width: 24px;
+  height: 36px;
+  color: rgba(0, 0, 0, 0.45);
+  transition: color 0.2s ease;
+}
+
+.tooth-component:hover .tooth-svg {
+  color: #1890ff;
+}
+
+.tooth-component.tooth-selected .tooth-svg {
+  color: #1890ff;
+}
+
+.tooth-component.tooth-active .tooth-svg {
+  color: #52c41a;
+}
+
+.tooth-component.tooth-has-sections .tooth-svg {
+  color: #fa8c16;
+}
+
+.tooth-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.88);
+  font-family: SF Pro Text, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+}
+
+.tooth-svg-lower {
+  transform: scaleY(-1);
+}

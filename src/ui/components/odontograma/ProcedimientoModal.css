@@ -1,0 +1,314 @@
+/* Modal Overlay */
+.procedimiento-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+/* Modal Container */
+.procedimiento-modal-container {
+  background: #ffffff;
+  border-radius: 8px;
+  width: 488px;
+  max-width: 90vw;
+  box-shadow: 
+    0px 9px 28px 8px rgba(0, 0, 0, 0.05),
+    0px 3px 6px -4px rgba(0, 0, 0, 0.12),
+    0px 6px 16px 0px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+/* Modal Header */
+.procedimiento-modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.procedimiento-modal-header-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+}
+
+.procedimiento-modal-icon {
+  color: #faad14;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.procedimiento-modal-title-container {
+  flex: 1;
+}
+
+.procedimiento-modal-title {
+  font-family: SF Pro Text, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.88);
+  margin: 0;
+}
+
+.procedimiento-modal-close {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: rgba(0, 0, 0, 0.45);
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.procedimiento-modal-close:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: rgba(0, 0, 0, 0.88);
+}
+
+/* Modal Body */
+.procedimiento-modal-body {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.procedimiento-form-group {
+  margin-bottom: 24px;
+}
+
+.procedimiento-form-group:last-child {
+  margin-bottom: 0;
+}
+
+.procedimiento-label {
+  display: block;
+  font-family: SF Pro Text, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.88);
+  margin-bottom: 8px;
+}
+
+.procedimiento-label-optional {
+  color: rgba(0, 0, 0, 0.45);
+  font-weight: 400;
+}
+
+/* Radio Group para Tipo de Procedimiento */
+.procedimiento-tipo-group {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.procedimiento-radio-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: background 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.procedimiento-radio-item:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.procedimiento-radio-input {
+  width: 16px;
+  height: 16px;
+  border: 1px solid #d9d9d9;
+  border-radius: 50%;
+  cursor: pointer;
+  appearance: none;
+  position: relative;
+  margin: 0;
+  flex-shrink: 0;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.procedimiento-radio-input:checked {
+  border-color: #1677ff;
+  border-width: 2px;
+}
+
+.procedimiento-radio-input:checked::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1677ff;
+}
+
+.procedimiento-radio-input:hover {
+  border-color: #1677ff;
+}
+
+.procedimiento-radio-label {
+  font-family: SF Pro Text, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+  color: rgba(0, 0, 0, 0.88);
+  cursor: pointer;
+}
+
+/* Select Dropdown */
+.procedimiento-select {
+  width: 100%;
+  padding: 12px;
+  font-family: SF Pro Text, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+  color: rgba(0, 0, 0, 0.88);
+  background: #ffffff;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  box-sizing: border-box;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2.5 4.5L6 8L9.5 4.5' stroke='%23000000' stroke-opacity='0.45' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+.procedimiento-select:hover {
+  border-color: #1677ff;
+}
+
+.procedimiento-select:focus {
+  outline: none;
+  border-color: #1677ff;
+  box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.1);
+}
+
+.procedimiento-select option {
+  padding: 8px 12px;
+  font-family: SF Pro Text, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.procedimiento-select option:first-child {
+  color: rgba(0, 0, 0, 0.25);
+}
+
+/* Textarea */
+.procedimiento-textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: 12px;
+  font-family: SF Pro Text, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+  color: rgba(0, 0, 0, 0.88);
+  background: #ffffff;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  resize: vertical;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+}
+
+.procedimiento-textarea::placeholder {
+  color: rgba(0, 0, 0, 0.25);
+}
+
+.procedimiento-textarea:hover {
+  border-color: #1677ff;
+}
+
+.procedimiento-textarea:focus {
+  outline: none;
+  border-color: #1677ff;
+  box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.1);
+}
+
+/* Modal Footer */
+.procedimiento-modal-footer {
+  padding: 12px 24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
+}
+
+.procedimiento-btn-cancel,
+.procedimiento-btn-execute {
+  padding: 8px 16px;
+  font-family: SF Pro Text, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  border-radius: 8px;
+  border: 1px solid;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.procedimiento-btn-cancel {
+  background: #ffffff;
+  color: rgba(0, 0, 0, 0.88);
+  border-color: #d9d9d9;
+  box-shadow: 0px 2px 0px rgba(0, 0, 0, 0.016);
+}
+
+.procedimiento-btn-cancel:hover {
+  color: #1677ff;
+  border-color: #1677ff;
+}
+
+.procedimiento-btn-execute {
+  background: #1677ff;
+  color: #ffffff;
+  border-color: #1677ff;
+  box-shadow: 0px 2px 0px rgba(5, 145, 255, 0.1);
+}
+
+.procedimiento-btn-execute:hover {
+  background: #4096ff;
+  border-color: #4096ff;
+}
+
+.procedimiento-btn-execute:disabled {
+  background: rgba(0, 0, 0, 0.04);
+  color: rgba(0, 0, 0, 0.25);
+  border-color: #d9d9d9;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.procedimiento-btn-execute:disabled:hover {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: #d9d9d9;
+}
