@@ -111,21 +111,25 @@
 
 .tooth-diagram-svg {
   width: 100%;
-  max-width: 320px;
+  max-width: 350px;
   height: auto;
   margin: 0 auto;
   display: block;
-  padding: 16px;
+  padding: 20px;
+  background: #fafafa;
+  border-radius: 12px;
+  border: 1px solid #f0f0f0;
 }
 
 .tooth-section {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .tooth-section:hover {
-  opacity: 0.85;
-  filter: brightness(1.1);
-  transform: scale(1.02);
+  opacity: 0.8;
+  filter: brightness(1.15);
+  transform: scale(1.03);
+  transform-origin: center;
 }
 
 /* Leyenda */

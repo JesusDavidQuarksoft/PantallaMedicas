@@ -34,49 +34,69 @@ export const ToothComponent: React.FC<ToothComponentProps> = ({
       onClick={onClick}
       title={`Diente ${toothNumber}`}
     >
-      {/* SVG del diente con secciones coloreadas */}
+      {/* SVG del diente con representación más precisa según diseño Figma */}
       <svg 
         className={`tooth-svg ${isLowerTooth ? 'tooth-svg-lower' : ''}`} 
-        viewBox="0 0 32 44" 
+        viewBox="0 0 40 52" 
         fill="none"
       >
         <defs>
-          {/* Definir patrones para cada sección */}
+          {/* Definir clipPaths para cada sección del diente */}
+          {/* Sección Vestibular (frontal/superior) */}
           <clipPath id={`vestibular-${toothNumber}`}>
-            <path d="M 16 2 L 23 10 L 16 18 L 9 10 Z" />
+            <path d="M 20 4 L 28 12 L 20 20 L 12 12 Z" />
           </clipPath>
+          {/* Sección Mesial (derecha) */}
           <clipPath id={`mesial-${toothNumber}`}>
-            <path d="M 28 16 L 23 10 L 16 18 L 23 26 Z" />
+            <path d="M 32 20 L 28 12 L 20 20 L 28 28 Z" />
           </clipPath>
+          {/* Sección Oclusal (centro/masticatoria) */}
           <clipPath id={`oclusal-${toothNumber}`}>
-            <circle cx="16" cy="22" r="6" />
+            <circle cx="20" cy="26" r="7" />
           </clipPath>
+          {/* Sección Distal (izquierda) */}
           <clipPath id={`distal-${toothNumber}`}>
-            <path d="M 4 16 L 9 10 L 16 18 L 9 26 Z" />
+            <path d="M 8 20 L 12 12 L 20 20 L 12 28 Z" />
           </clipPath>
+          {/* Sección Lingual/Palatina (posterior/inferior) */}
           <clipPath id={`lingual-${toothNumber}`}>
-            <path d="M 16 42 L 9 34 L 16 26 L 23 34 Z" />
+            <path d="M 20 48 L 12 40 L 20 32 L 28 40 Z" />
           </clipPath>
         </defs>
 
-        {/* Forma base del diente */}
-        <path 
-          d="M16 2C13 2 10 4 10 7V11C10 13 9 15 8.5 17C8 19 7.5 21 7.5 23V36C7.5 39 9 42 12 42C13.5 42 14.5 41 16 38.5C17.5 41 18.5 42 20 42C23 42 24.5 39 24.5 36V23C24.5 21 24 19 23.5 17C23 15 22 13 22 11V7C22 4 19 2 16 2Z"
-          fill="currentColor"
-          fillOpacity="0.08"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        />
+        {/* Forma base del diente - diseño más anatómico */}
+        <g>
+          {/* Corona del diente */}
+          <path 
+            d="M 20 4 C 17 4 14 5.5 13 8 L 12 11 C 11.5 13 11 15 10.5 17 C 10 19 9.5 21 9.5 24 V 32 C 9.5 34 10 36 11.5 38 L 20 44 L 28.5 38 C 30 36 30.5 34 30.5 32 V 24 C 30.5 21 30 19 29.5 17 C 29 15 28.5 13 28 11 L 27 8 C 26 5.5 23 4 20 4 Z"
+            fill="currentColor"
+            fillOpacity="0.08"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Raíz del diente */}
+          <path 
+            d="M 13 44 C 14 46 16 48 18 49.5 C 18.5 49.8 19.5 50 20 50 C 20.5 50 21.5 49.8 22 49.5 C 24 48 26 46 27 44"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="currentColor"
+            fillOpacity="0.05"
+          />
+        </g>
 
         {/* Secciones coloreadas si están seleccionadas */}
         {sections?.vestibular && (
           <rect 
             x="0" 
             y="0" 
-            width="32" 
-            height="44" 
+            width="40" 
+            height="52" 
             fill="#1890ff" 
-            fillOpacity="0.6"
+            fillOpacity="0.7"
             clipPath={`url(#vestibular-${toothNumber})`}
           />
         )}
@@ -84,10 +104,10 @@ export const ToothComponent: React.FC<ToothComponentProps> = ({
           <rect 
             x="0" 
             y="0" 
-            width="32" 
-            height="44" 
+            width="40" 
+            height="52" 
             fill="#52c41a" 
-            fillOpacity="0.6"
+            fillOpacity="0.7"
             clipPath={`url(#mesial-${toothNumber})`}
           />
         )}
@@ -95,10 +115,10 @@ export const ToothComponent: React.FC<ToothComponentProps> = ({
           <rect 
             x="0" 
             y="0" 
-            width="32" 
-            height="44" 
+            width="40" 
+            height="52" 
             fill="#faad14" 
-            fillOpacity="0.6"
+            fillOpacity="0.7"
             clipPath={`url(#oclusal-${toothNumber})`}
           />
         )}
@@ -106,10 +126,10 @@ export const ToothComponent: React.FC<ToothComponentProps> = ({
           <rect 
             x="0" 
             y="0" 
-            width="32" 
-            height="44" 
+            width="40" 
+            height="52" 
             fill="#f5222d" 
-            fillOpacity="0.6"
+            fillOpacity="0.7"
             clipPath={`url(#distal-${toothNumber})`}
           />
         )}
@@ -117,10 +137,10 @@ export const ToothComponent: React.FC<ToothComponentProps> = ({
           <rect 
             x="0" 
             y="0" 
-            width="32" 
-            height="44" 
+            width="40" 
+            height="52" 
             fill="#722ed1" 
-            fillOpacity="0.6"
+            fillOpacity="0.7"
             clipPath={`url(#lingual-${toothNumber})`}
           />
         )}

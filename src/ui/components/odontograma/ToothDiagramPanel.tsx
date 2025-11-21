@@ -100,85 +100,179 @@ export const ToothDiagramPanel: React.FC<ToothDiagramPanelProps> = ({
         {/* Vista previa circular del diente */}
         <div className="tooth-preview-container">
           <div className="tooth-preview-label">Selecciona las secciones del diente</div>
-          <svg className="tooth-diagram-svg" viewBox="0 0 240 240">
-            {/* Círculo base */}
-            <circle cx="120" cy="120" r="100" fill="#fafafa" stroke="#d9d9d9" strokeWidth="2"/>
+          <svg className="tooth-diagram-svg" viewBox="0 0 280 280">
+            {/* Círculo de fondo */}
+            <circle cx="140" cy="140" r="120" fill="#ffffff" stroke="#e8e8e8" strokeWidth="2"/>
             
             {/* Sección Vestibular (Arriba) */}
             <path
-              d="M 120 20 L 170 70 L 120 120 L 70 70 Z"
+              d="M 140 20 L 190 70 L 140 120 L 90 70 Z"
               fill={sections.find(s => s.id === 'vestibular')?.selected ? '#1890ff' : 'transparent'}
               stroke={sections.find(s => s.id === 'vestibular')?.selected ? '#1890ff' : '#d9d9d9'}
-              strokeWidth="2"
+              strokeWidth="2.5"
               onClick={() => toggleSection('vestibular')}
               className="tooth-section"
               style={{ cursor: 'pointer' }}
             />
-            <text x="120" y="60" textAnchor="middle" fontSize="16" fontWeight="600" fill={sections.find(s => s.id === 'vestibular')?.selected ? '#fff' : '#595959'} pointerEvents="none">
-              V
-            </text>
-            <text x="120" y="50" textAnchor="middle" fontSize="11" fill={sections.find(s => s.id === 'vestibular')?.selected ? '#fff' : '#8c8c8c'} pointerEvents="none">
+            <text 
+              x="140" 
+              y="42" 
+              textAnchor="middle" 
+              fontSize="12" 
+              fontWeight="500" 
+              fill={sections.find(s => s.id === 'vestibular')?.selected ? '#ffffff' : '#8c8c8c'} 
+              pointerEvents="none"
+              fontFamily="SF Pro Text, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+            >
               Vestibular
+            </text>
+            <text 
+              x="140" 
+              y="65" 
+              textAnchor="middle" 
+              fontSize="20" 
+              fontWeight="700" 
+              fill={sections.find(s => s.id === 'vestibular')?.selected ? '#ffffff' : '#262626'} 
+              pointerEvents="none"
+            >
+              V
             </text>
 
             {/* Sección Mesial (Derecha) */}
             <path
-              d="M 220 120 L 170 70 L 120 120 L 170 170 Z"
+              d="M 260 140 L 210 90 L 160 140 L 210 190 Z"
               fill={sections.find(s => s.id === 'mesial')?.selected ? '#52c41a' : 'transparent'}
               stroke={sections.find(s => s.id === 'mesial')?.selected ? '#52c41a' : '#d9d9d9'}
-              strokeWidth="2"
+              strokeWidth="2.5"
               onClick={() => toggleSection('mesial')}
               className="tooth-section"
               style={{ cursor: 'pointer' }}
             />
-            <text x="185" y="125" textAnchor="middle" fontSize="16" fontWeight="600" fill={sections.find(s => s.id === 'mesial')?.selected ? '#fff' : '#595959'} pointerEvents="none">
+            <text 
+              x="225" 
+              y="135" 
+              textAnchor="middle" 
+              fontSize="12" 
+              fontWeight="500" 
+              fill={sections.find(s => s.id === 'mesial')?.selected ? '#ffffff' : '#8c8c8c'} 
+              pointerEvents="none"
+              fontFamily="SF Pro Text, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+            >
+              Mesial
+            </text>
+            <text 
+              x="225" 
+              y="153" 
+              textAnchor="middle" 
+              fontSize="20" 
+              fontWeight="700" 
+              fill={sections.find(s => s.id === 'mesial')?.selected ? '#ffffff' : '#262626'} 
+              pointerEvents="none"
+            >
               M
             </text>
 
             {/* Sección Oclusal (Centro) */}
             <circle
-              cx="120"
-              cy="120"
-              r="30"
+              cx="140"
+              cy="140"
+              r="35"
               fill={sections.find(s => s.id === 'oclusal')?.selected ? '#faad14' : 'transparent'}
               stroke={sections.find(s => s.id === 'oclusal')?.selected ? '#faad14' : '#d9d9d9'}
-              strokeWidth="2"
+              strokeWidth="2.5"
               onClick={() => toggleSection('oclusal')}
               className="tooth-section"
               style={{ cursor: 'pointer' }}
             />
-            <text x="120" y="125" textAnchor="middle" fontSize="16" fontWeight="600" fill={sections.find(s => s.id === 'oclusal')?.selected ? '#fff' : '#595959'} pointerEvents="none">
+            <text 
+              x="140" 
+              y="135" 
+              textAnchor="middle" 
+              fontSize="12" 
+              fontWeight="500" 
+              fill={sections.find(s => s.id === 'oclusal')?.selected ? '#ffffff' : '#8c8c8c'} 
+              pointerEvents="none"
+              fontFamily="SF Pro Text, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+            >
+              Oclusal
+            </text>
+            <text 
+              x="140" 
+              y="153" 
+              textAnchor="middle" 
+              fontSize="20" 
+              fontWeight="700" 
+              fill={sections.find(s => s.id === 'oclusal')?.selected ? '#ffffff' : '#262626'} 
+              pointerEvents="none"
+            >
               O
             </text>
 
             {/* Sección Distal (Izquierda) */}
             <path
-              d="M 20 120 L 70 70 L 120 120 L 70 170 Z"
+              d="M 20 140 L 70 90 L 120 140 L 70 190 Z"
               fill={sections.find(s => s.id === 'distal')?.selected ? '#f5222d' : 'transparent'}
               stroke={sections.find(s => s.id === 'distal')?.selected ? '#f5222d' : '#d9d9d9'}
-              strokeWidth="2"
+              strokeWidth="2.5"
               onClick={() => toggleSection('distal')}
               className="tooth-section"
               style={{ cursor: 'pointer' }}
             />
-            <text x="55" y="125" textAnchor="middle" fontSize="16" fontWeight="600" fill={sections.find(s => s.id === 'distal')?.selected ? '#fff' : '#595959'} pointerEvents="none">
+            <text 
+              x="55" 
+              y="135" 
+              textAnchor="middle" 
+              fontSize="12" 
+              fontWeight="500" 
+              fill={sections.find(s => s.id === 'distal')?.selected ? '#ffffff' : '#8c8c8c'} 
+              pointerEvents="none"
+              fontFamily="SF Pro Text, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+            >
+              Distal
+            </text>
+            <text 
+              x="55" 
+              y="153" 
+              textAnchor="middle" 
+              fontSize="20" 
+              fontWeight="700" 
+              fill={sections.find(s => s.id === 'distal')?.selected ? '#ffffff' : '#262626'} 
+              pointerEvents="none"
+            >
               D
             </text>
 
             {/* Sección Lingual (Abajo) */}
             <path
-              d="M 120 220 L 70 170 L 120 120 L 170 170 Z"
+              d="M 140 260 L 90 210 L 140 160 L 190 210 Z"
               fill={sections.find(s => s.id === 'lingual')?.selected ? '#722ed1' : 'transparent'}
               stroke={sections.find(s => s.id === 'lingual')?.selected ? '#722ed1' : '#d9d9d9'}
-              strokeWidth="2"
+              strokeWidth="2.5"
               onClick={() => toggleSection('lingual')}
               className="tooth-section"
               style={{ cursor: 'pointer' }}
             />
-            <text x="120" y="195" textAnchor="middle" fontSize="16" fontWeight="600" fill={sections.find(s => s.id === 'lingual')?.selected ? '#fff' : '#595959'} pointerEvents="none">
+            <text 
+              x="140" 
+              y="232" 
+              textAnchor="middle" 
+              fontSize="20" 
+              fontWeight="700" 
+              fill={sections.find(s => s.id === 'lingual')?.selected ? '#ffffff' : '#262626'} 
+              pointerEvents="none"
+            >
               L
             </text>
-            <text x="120" y="205" textAnchor="middle" fontSize="11" fill={sections.find(s => s.id === 'lingual')?.selected ? '#fff' : '#8c8c8c'} pointerEvents="none">
+            <text 
+              x="140" 
+              y="246" 
+              textAnchor="middle" 
+              fontSize="12" 
+              fontWeight="500" 
+              fill={sections.find(s => s.id === 'lingual')?.selected ? '#ffffff' : '#8c8c8c'} 
+              pointerEvents="none"
+              fontFamily="SF Pro Text, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+            >
               Lingual
             </text>
           </svg>

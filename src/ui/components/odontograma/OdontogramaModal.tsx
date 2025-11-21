@@ -2,9 +2,22 @@ import { useState } from 'react';
 import './OdontogramaModal.css';
 import { Alert } from '../common/Alert';
 import { ProcedimientoModal } from './ProcedimientoModal';
-import { ToothDiagramPanel } from './ToothDiagramPanel';
-import { ToothComponent } from './ToothComponent';
-import type { ToothSections } from './ToothComponent';
+import { CircularToothDiagramPanel } from './CircularToothDiagramPanel';
+import { CircularToothComponent } from './CircularToothComponent';
+import { ToothPreviewModal } from './ToothPreviewModal';
+import type { ToothAction, ToothProcedure } from './types/toothActions';
+
+interface CircularToothSection {
+  mesialOclusal?: boolean;
+  oclusal?: boolean;
+  distalOclusal?: boolean;
+  mesial?: boolean;
+  center?: boolean;
+  distal?: boolean;
+  mesialCervical?: boolean;
+  cervical?: boolean;
+  distalCervical?: boolean;
+}
 
 interface OdontogramaBucodentalRecord {
   id: string;
@@ -41,8 +54,11 @@ export const OdontogramaModal: React.FC<OdontogramaModalProps> = ({ isOpen, onCl
   const [selectedTooth, setSelectedTooth] = useState<number | null>(null);
   const [selectedTeeth, setSelectedTeeth] = useState<Set<number>>(new Set());
   
-  // Estado para las secciones de cada diente
-  const [toothSections, setToothSections] = useState<Map<number, ToothSections>>(new Map());
+  // Estado para las secciones de cada diente (ahora con 9 secciones circulares)
+  const [toothSections, setToothSections] = useState<Map<number, CircularToothSection>>(new Map());
+  
+  // Estado para las acciones de cada diente
+  const [toothActions, setToothActions] = useState<Map<number, ToothAction>>(new Map());
   
   // Estados para las alertas
   const [showAlert, setShowAlert] = useState(false);
@@ -56,6 +72,10 @@ export const OdontogramaModal: React.FC<OdontogramaModalProps> = ({ isOpen, onCl
 
   // Estado para el panel de diagrama de diente
   const [showToothDiagramPanel, setShowToothDiagramPanel] = useState(false);
+
+  // Estado para el modal de vista previa
+  const [showPreviewModal, setShowPreviewModal] = useState(false);
+  const [previewToothNumber, setPreviewToothNumber] = useState<number | null>(null);
 
   // Dientes permanentes (adultos) - Notación FDI según diseño de Figma
   // Cuadrante 1: Superior Derecho (18-11)
@@ -86,6 +106,13 @@ export const OdontogramaModal: React.FC<OdontogramaModalProps> = ({ isOpen, onCl
       newSelected.add(toothNumber);
     }
     setSelectedTeeth(newSelected);
+
+    // Si el diente tiene acciones registradas, mostrar modal de vista previa
+    const action = toothActions.get(toothNumber);
+    if (action && action.procedures.length > 0) {
+      setPreviewToothNumber(toothNumber);
+      setShowPreviewModal(true);
+    }
   };
 
   const agregarRegistroBucodental = () => {
@@ -106,19 +133,58 @@ export const OdontogramaModal: React.FC<OdontogramaModalProps> = ({ isOpen, onCl
       return;
     }
 
-    // Convertir secciones seleccionadas a objeto ToothSections
-    const sectionsObj: ToothSections = {
-      vestibular: selectedSections.includes('Vestibular'),
-      mesial: selectedSections.includes('Mesial'),
+    // Convertir secciones seleccionadas a objeto CircularToothSection (9 secciones)
+    const sectionsObj: CircularToothSection = {
+      mesialOclusal: selectedSections.includes('Mesial Oclusal'),
       oclusal: selectedSections.includes('Oclusal'),
+      distalOclusal: selectedSections.includes('Distal Oclusal'),
+      mesial: selectedSections.includes('Mesial'),
+      center: selectedSections.includes('Centro'),
       distal: selectedSections.includes('Distal'),
-      lingual: selectedSections.includes('Lingual'),
+      mesialCervical: selectedSections.includes('Mesial Cervical'),
+      cervical: selectedSections.includes('Cervical'),
+      distalCervical: selectedSections.includes('Distal Cervical'),
     };
 
     // Guardar las secciones en el estado
     setToothSections(prev => {
       const newMap = new Map(prev);
       newMap.set(selectedTooth, sectionsObj);
+      return newMap;
+    });
+
+    // Crear un procedimiento y agregarlo a las acciones del diente
+    const newProcedure: ToothProcedure = {
+      id: Date.now().toString(),
+      nombre: option,
+      diagnosticos: [],
+      estado: 'no-ejecutado',
+      fecha: new Date().toLocaleDateString('es-ES'),
+      observaciones: `Secciones: ${selectedSections.join(', ')}`,
+      tipo: 'curativo',
+    };
+
+    // Actualizar las acciones del diente
+    setToothActions(prev => {
+      const newMap = new Map(prev);
+      const existingAction = newMap.get(selectedTooth);
+      
+      if (existingAction) {
+        // Agregar el nuevo procedimiento a los existentes
+        newMap.set(selectedTooth, {
+          ...existingAction,
+          procedures: [...existingAction.procedures, newProcedure],
+          lastModified: new Date().toISOString(),
+        });
+      } else {
+        // Crear una nueva acción para este diente
+        newMap.set(selectedTooth, {
+          toothNumber: selectedTooth,
+          procedures: [newProcedure],
+          lastModified: new Date().toISOString(),
+        });
+      }
+      
       return newMap;
     });
 
@@ -304,9 +370,9 @@ export const OdontogramaModal: React.FC<OdontogramaModalProps> = ({ isOpen, onCl
               </div>
             </div>
 
-            {/* Odontograma Visual Interactivo - Basado en diseño de Figma */}
+            {/* Odontograma Visual Interactivo - Diseño Circular con 9 Secciones según Figma */}
             <div className="odontogram-chart">
-              <h3 className="chart-title">Odontograma</h3>
+              <h3 className="chart-title">Odontograma - Diseño Circular</h3>
               
               {/* Dientes Permanentes */}
               <div className="teeth-section">
@@ -318,14 +384,14 @@ export const OdontogramaModal: React.FC<OdontogramaModalProps> = ({ isOpen, onCl
                       <div className="quadrant-label-top">18 - 11</div>
                       <div className="teeth-container">
                         {upperRightTeeth.map((tooth) => (
-                          <ToothComponent
+                          <CircularToothComponent
                             key={tooth}
                             toothNumber={tooth}
                             isSelected={selectedTeeth.has(tooth)}
                             isActive={selectedTooth === tooth}
                             sections={toothSections.get(tooth)}
+                            toothAction={toothActions.get(tooth)}
                             onClick={() => handleToothClick(tooth)}
-                            isLowerTooth={false}
                           />
                         ))}
                       </div>
@@ -336,14 +402,14 @@ export const OdontogramaModal: React.FC<OdontogramaModalProps> = ({ isOpen, onCl
                       <div className="quadrant-label-top">21 - 28</div>
                       <div className="teeth-container">
                         {upperLeftTeeth.map((tooth) => (
-                          <ToothComponent
+                          <CircularToothComponent
                             key={tooth}
                             toothNumber={tooth}
                             isSelected={selectedTeeth.has(tooth)}
                             isActive={selectedTooth === tooth}
                             sections={toothSections.get(tooth)}
+                            toothAction={toothActions.get(tooth)}
                             onClick={() => handleToothClick(tooth)}
-                            isLowerTooth={false}
                           />
                         ))}
                       </div>
@@ -358,14 +424,14 @@ export const OdontogramaModal: React.FC<OdontogramaModalProps> = ({ isOpen, onCl
                     <div className="quadrant">
                       <div className="teeth-container">
                         {lowerRightTeeth.map((tooth) => (
-                          <ToothComponent
+                          <CircularToothComponent
                             key={tooth}
                             toothNumber={tooth}
                             isSelected={selectedTeeth.has(tooth)}
                             isActive={selectedTooth === tooth}
                             sections={toothSections.get(tooth)}
+                            toothAction={toothActions.get(tooth)}
                             onClick={() => handleToothClick(tooth)}
-                            isLowerTooth={true}
                           />
                         ))}
                       </div>
@@ -376,14 +442,14 @@ export const OdontogramaModal: React.FC<OdontogramaModalProps> = ({ isOpen, onCl
                     <div className="quadrant">
                       <div className="teeth-container">
                         {lowerLeftTeeth.map((tooth) => (
-                          <ToothComponent
+                          <CircularToothComponent
                             key={tooth}
                             toothNumber={tooth}
                             isSelected={selectedTeeth.has(tooth)}
                             isActive={selectedTooth === tooth}
                             sections={toothSections.get(tooth)}
+                            toothAction={toothActions.get(tooth)}
                             onClick={() => handleToothClick(tooth)}
-                            isLowerTooth={true}
                           />
                         ))}
                       </div>
@@ -403,14 +469,14 @@ export const OdontogramaModal: React.FC<OdontogramaModalProps> = ({ isOpen, onCl
                       <div className="quadrant-label-top">55 - 51</div>
                       <div className="teeth-container teeth-container-temporary">
                         {upperRightTemporaryTeeth.map((tooth) => (
-                          <ToothComponent
+                          <CircularToothComponent
                             key={tooth}
                             toothNumber={tooth}
                             isSelected={selectedTeeth.has(tooth)}
                             isActive={selectedTooth === tooth}
                             sections={toothSections.get(tooth)}
+                            toothAction={toothActions.get(tooth)}
                             onClick={() => handleToothClick(tooth)}
-                            isLowerTooth={false}
                           />
                         ))}
                       </div>
@@ -421,14 +487,14 @@ export const OdontogramaModal: React.FC<OdontogramaModalProps> = ({ isOpen, onCl
                       <div className="quadrant-label-top">61 - 65</div>
                       <div className="teeth-container teeth-container-temporary">
                         {upperLeftTemporaryTeeth.map((tooth) => (
-                          <ToothComponent
+                          <CircularToothComponent
                             key={tooth}
                             toothNumber={tooth}
                             isSelected={selectedTeeth.has(tooth)}
                             isActive={selectedTooth === tooth}
                             sections={toothSections.get(tooth)}
+                            toothAction={toothActions.get(tooth)}
                             onClick={() => handleToothClick(tooth)}
-                            isLowerTooth={false}
                           />
                         ))}
                       </div>
@@ -443,14 +509,14 @@ export const OdontogramaModal: React.FC<OdontogramaModalProps> = ({ isOpen, onCl
                     <div className="quadrant">
                       <div className="teeth-container teeth-container-temporary">
                         {lowerRightTemporaryTeeth.map((tooth) => (
-                          <ToothComponent
+                          <CircularToothComponent
                             key={tooth}
                             toothNumber={tooth}
                             isSelected={selectedTeeth.has(tooth)}
                             isActive={selectedTooth === tooth}
                             sections={toothSections.get(tooth)}
+                            toothAction={toothActions.get(tooth)}
                             onClick={() => handleToothClick(tooth)}
-                            isLowerTooth={true}
                           />
                         ))}
                       </div>
@@ -461,14 +527,14 @@ export const OdontogramaModal: React.FC<OdontogramaModalProps> = ({ isOpen, onCl
                     <div className="quadrant">
                       <div className="teeth-container teeth-container-temporary">
                         {lowerLeftTemporaryTeeth.map((tooth) => (
-                          <ToothComponent
+                          <CircularToothComponent
                             key={tooth}
                             toothNumber={tooth}
                             isSelected={selectedTeeth.has(tooth)}
                             isActive={selectedTooth === tooth}
                             sections={toothSections.get(tooth)}
+                            toothAction={toothActions.get(tooth)}
                             onClick={() => handleToothClick(tooth)}
-                            isLowerTooth={true}
                           />
                         ))}
                       </div>
@@ -740,12 +806,29 @@ export const OdontogramaModal: React.FC<OdontogramaModalProps> = ({ isOpen, onCl
         tipo={tipoProcedimiento}
       />
 
-      {/* Panel de diagrama de diente */}
-      <ToothDiagramPanel
+      {/* Panel de diagrama de diente circular con 9 secciones */}
+      <CircularToothDiagramPanel
         isOpen={showToothDiagramPanel}
         onClose={() => setShowToothDiagramPanel(false)}
         onApply={handleToothDiagramApply}
       />
+
+      {/* Modal de vista previa para dientes con acciones */}
+      {previewToothNumber !== null && (
+        <ToothPreviewModal
+          isOpen={showPreviewModal}
+          onClose={() => {
+            setShowPreviewModal(false);
+            setPreviewToothNumber(null);
+          }}
+          onEdit={() => {
+            setShowPreviewModal(false);
+            setShowToothDiagramPanel(true);
+          }}
+          toothNumber={previewToothNumber}
+          procedures={toothActions.get(previewToothNumber)?.procedures || []}
+        />
+      )}
     </>
   );
 };
